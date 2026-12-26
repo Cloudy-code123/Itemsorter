@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "itemsorter",
+	"version": "${version}",
+	"name": "Item Sorter",
+	"description": "Type /sort and your player walks to every nearby chest and sorts all items by category.",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.itemsorter.ItemSorterClient"
+		]
+	},
+	"mixins": [
+		"itemsorter.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*",
+		"baritone": "*"
+	}
+}

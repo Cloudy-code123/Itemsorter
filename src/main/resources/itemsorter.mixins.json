@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "com.itemsorter.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"CreativeModeTabAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

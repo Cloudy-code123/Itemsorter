@@ -1,0 +1,12 @@
+{
+	"schemaVersion": 1,
+	"id": "itemsorter-test",
+	"version": "1.0.0",
+	"name": "Item Sorter tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"com.itemsorter.SorterTest"
+		]
+	}
+}
