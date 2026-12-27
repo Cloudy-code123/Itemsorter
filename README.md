@@ -22,9 +22,6 @@ need the mod.
 
 ### About this Baritone build
 
-Official Baritone has no release for Minecraft 26.4 yet. This jar is the official source plus the 26.4 update from
-[pull request #5199](https://github.com/cabaletta/baritone/pull/5199) (commit `85d16b11`, by a contributor, not yet
-merged), built here. Replace it with the official release when there is one.
 
 Baritone is copyright its authors (leijurv, Brady and contributors) and licensed under LGPL-3.0 with an anime
 exception. See [the copyright notice](libs/BARITONE-NOTICE.md).
