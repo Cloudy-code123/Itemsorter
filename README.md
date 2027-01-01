@@ -75,7 +75,9 @@ them.
 .\gradlew.bat build               # 26.4.1 jar in build\libs
 .\gradlew.bat runClientGameTest   # plays /sort in a real world and checks the result
 
-.\gradlew.bat build "-Pminecraft_version=26.2"               # 26.2 jar
+
+
+.\gradlew.bat build "-Pminecraft_version=26.2"         # 26.2 jar
 .\gradlew.bat runClientGameTest "-Pminecraft_version=26.2"
 ```
 
