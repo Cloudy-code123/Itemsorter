@@ -15,6 +15,7 @@ public class ItemSorterClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		Compat.init();
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registries) -> dispatcher.register(
 				ClientCommands.literal("sort")
 						.executes(context -> sort(DEFAULT_RADIUS))

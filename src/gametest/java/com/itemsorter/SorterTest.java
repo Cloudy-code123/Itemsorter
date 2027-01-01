@@ -77,7 +77,7 @@ public class SorterTest implements FabricClientGameTest {
 			}
 			ChestBlockEntity first = (ChestBlockEntity) minecraft.overworld().getBlockEntity(blocks.getFirst());
 			ItemStack bundle = new ItemStack(Items.BUNDLE);
-			BundleContents.Mutable inside = new BundleContents.Mutable();
+			BundleContents.Mutable inside = TestCompat.emptyBundle();
 			inside.tryInsert(new ItemStack(Items.FLINT, 12));
 			bundle.set(DataComponents.BUNDLE_CONTENTS, inside.toImmutable());
 			first.setItem(5, bundle);
