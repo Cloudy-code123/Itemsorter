@@ -2,13 +2,28 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
+def minecraftVersion = project.minecraft_version
+// Each Minecraft version gets its own jar, e.g. itemsorter-2.0.0+26.2.jar
+version = "${project.version}+${minecraftVersion}"
+
 repositories {
-	// Add repositories to retrieve artifacts from in here.
-	// You should only use this when depending on other mods because
-	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
-	// for more information about repositories.
+	// Official Baritone release jars, downloaded from GitHub.
+	ivy {
+		url = "https://github.com/cabaletta/baritone/releases/download"
+		patternLayout {
+			artifact "v[revision]/[artifact]-[revision].[ext]"
+		}
+		metadataSources {
+			artifact()
+		}
+		content {
+			includeGroup "baritone"
+		}
+	}
 }
+
+// The few calls that differ between Minecraft versions.
+sourceSets.main.java.srcDir "src/compat/${minecraftVersion}/java"
 
 fabricApi {
 	configureTests {
@@ -20,24 +35,36 @@ fabricApi {
 	}
 }
 
+sourceSets.gametest.java.srcDir "src/compat/${minecraftVersion}/gametest"
+
+configurations {
+	// Downloads the official Baritone jar for 26.2; it is then used as a plain file, like the one in libs.
+	officialBaritone
+}
+
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.property("fabric_api_version_${minecraftVersion}")}"
 
-	// Official Baritone source with the 26.4 patch; see README.
-	implementation files("libs/baritone-api-fabric-1.20.0-4-g85d16b11.jar")
+	if (minecraftVersion == "26.2") {
+		officialBaritone "baritone:baritone-api-fabric:1.19.0@jar"
+		implementation files(configurations.officialBaritone)
+	} else {
+		// Official Baritone source with the 26.4 patch; see README.
+		implementation files("libs/baritone-api-fabric-1.20.0-4-g85d16b11.jar")
+	}
 }
 
 processResources {
-	def version = project.version
-	inputs.property "version", version
+	def properties = [version: project.version, minecraft_version: project.minecraft_version]
+	inputs.properties properties
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand properties
 	}
 }
 

@@ -252,8 +252,7 @@ final class SortJob {
 			return;
 		}
 		client.gameMode.useItemOn(player, InteractionHand.MAIN_HAND, hit);
-		player.swing(InteractionHand.MAIN_HAND,
-				player.getItemInHand(InteractionHand.MAIN_HAND).getInteractAnimation(), false);
+		Compat.swing(player);
 		change(Step.OPENING);
 	}
 

@@ -30,3 +30,10 @@ Source code of this exact build:
 <https://github.com/cabaletta/baritone/tree/85d16b1169ea4889ece8f2d290a66d2ae3fd5b8f>
 
 You can replace the jar with another Baritone API build and rebuild Item Sorter (see the main README).
+
+## Baritone for Minecraft 26.2
+
+The 26.2 build uses the official, unchanged `baritone-api-fabric-1.19.0.jar`. That jar is not stored in this
+repository: the build downloads it from the
+[Baritone 1.19.0 release](https://github.com/cabaletta/baritone/releases/tag/v1.19.0). The same license applies, and
+its source code is at <https://github.com/cabaletta/baritone/tree/v1.19.0>.
